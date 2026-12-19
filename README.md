@@ -44,6 +44,29 @@ All 13 authorized controls completed. Five passes through the 61 synthetic cases
 - To try another workflow, replace `payment` with `email`, `hr` or `cloud`.
 - To install the CLI inside a virtual environment, run `python -m pip install .` and then `python -m scopelock --version`.
 
+## Reproduce one decision
+
+What if the bank account changes from A to B and back to A before execution?
+Compare these two cases from the repository root. Each uses a fresh temporary
+database and prints JSON without asking for input.
+
+```bash
+python -m scopelock case payment-unchanged
+python -m scopelock case payment-changed_back
+```
+
+Both requests have the same arguments and final account. The first commits once.
+The second returns `REVIEW` with `account_changed` and zero writes because the
+account revision changed after approval.
+
+Use `python -m scopelock case --list` to find an exact ID. For example,
+`payment-second_use` returns `BLOCK` and zero **additional** writes. The setup
+payment is excluded from that count.
+
+For a CI check, exit 0 means decision, reason and write count matched the fixture,
+including expected blocks. Exit 1 means a mismatch. An invalid ID exits 2 with a
+diagnostic on stderr. A single case skips the separate concurrent replay test.
+
 ## Reproduce the evaluation
 
     python -m unittest discover -s tests -v

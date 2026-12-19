@@ -2,10 +2,11 @@ import argparse
 import json
 import sqlite3
 import sys
+import tempfile
 import webbrowser
 from pathlib import Path
 from . import __version__, Action, Gate
-from .bench import benchmark, dataset, passed, prepare, write
+from .bench import benchmark, dataset, passed, prepare, trial, write
 
 ACTOR = ["planner"]
 
@@ -15,7 +16,6 @@ def example(domain):
 
 
 def interactive(domain):
-    import tempfile
     with tempfile.TemporaryDirectory() as d:
         gate = Gate(Path(d)/"walk.db")
         case = example(domain)
@@ -39,10 +39,34 @@ def interactive(domain):
     return 0
 
 
+def run_case(case_id):
+    cases = dataset()
+    if case_id is None:
+        print(json.dumps([case["id"] for case in cases], indent=2))
+        return 0
+
+    matches = [case for case in cases if case["id"] == case_id]
+    if not matches:
+        raise ValueError(f"Unknown case {case_id!r}. Run 'python -m scopelock case --list' for IDs.")
+    if len(matches) != 1:
+        raise ValueError(f"Duplicate case ID: {case_id}")
+    case = matches[0]
+    with tempfile.TemporaryDirectory() as folder:
+        result = trial(Path(folder) / "case.db", case)
+    result["expected_reason"] = case["reason"]
+    result["expected_writes"] = int(case["expected"] == "ALLOW")
+    print(json.dumps(result, indent=2))
+    return 0 if result["matched"] else 1
+
+
 def main():
     parser = argparse.ArgumentParser(prog="scopelock",description="Approval integrity lab. All effects are local simulations.")
     parser.add_argument("--version",action="version",version="SCOPELOCK "+__version__)
     modes = parser.add_subparsers(dest="mode",required=True)
+    single = modes.add_parser("case", help="Run one synthetic benchmark case and print JSON")
+    selection = single.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--list", action="store_true", help="List available case IDs")
+    selection.add_argument("case_id", nargs="?", help="Exact case ID from --list")
     for name in ("demo","benchmark"):
         sub = modes.add_parser(name,help="Run labeled cases and a concurrent replay test")
         sub.add_argument("--out",type=Path,default=Path("reports")/name)
@@ -57,6 +81,8 @@ def main():
         if name=="revoke":
             sub.add_argument("ticket")
     args = parser.parse_args()
+    if args.mode == "case":
+        return run_case(args.case_id)
     if args.mode in ("demo","benchmark"):
         report = benchmark(args.repeat)
         write(report,args.out)
