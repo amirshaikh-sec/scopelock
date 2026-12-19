@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scopelock-lab"
+version = "1.0.0"
+description = "Local AI agent approval integrity and execution benchmark"
+requires-python = ">=3.10"
+dependencies = []
+authors = [{name = "Amir Shaikh"}]
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+
+[project.scripts]
+scopelock = "scopelock.__main__:cli"
+
+[project.optional-dependencies]
+mcp = ["mcp==1.29.0"]
+
+[tool.setuptools]
+packages = ["scopelock"]
+
+[tool.setuptools.package-data]
+scopelock = ["cases.json", "dashboard.html"]

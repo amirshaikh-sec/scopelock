@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SCOPELOCK · Execution review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5fa;color:#16223b;font:15px/1.5 system-ui,sans-serif}
+nav{background:#111e35;color:white}main,header{max-width:1170px;margin:auto;padding:22px 4%}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{letter-spacing:2px;font:700 18px monospace}header span{color:#a7c1ef}
+em{font-style:normal;color:#6cf0c8}small,header span,.mono{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase}
+h1{letter-spacing:-1.6px;font-size:clamp(27px,4vw,39px);margin:5px 0}h2{font-size:18px;letter-spacing:-.4px;margin:0 0 12px}p{color:#58667c;margin:4px 0 12px}
+.stats,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.charts{grid-template-columns:1.4fr 1fr}
+article,section{border:1px solid #dce1ec;background:white;border-radius:14px;overflow:hidden}article{padding:19px}article small{color:#52627d}
+.stats b{display:block;font-size:31px;letter-spacing:-1px}.stats article:first-child{background:#18365b;color:white}.stats article:first-child small{color:#aecdee}
+.green{background:#dbf6ea;color:#096144}.red{background:#ffeae6;color:#a52d24}.amber{background:#fff1d5;color:#895004}
+i{font:700 12px monospace;border-radius:6px;padding:5px 9px;font-style:normal}.bar{height:9px;border-radius:4px;background:#e9edf6;margin:6px 0 12px}.bar div{height:100%;background:#5870d4;border-radius:4px}
+input,select{font:inherit;padding:8px;border:1px solid #d2d8e6;border-radius:7px;background:white;color:inherit;max-width:100%}
+section .flex{padding:16px 20px}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;white-space:nowrap}td,th{padding:12px 17px;border-top:1px solid #e1e6f0;font-size:14px}th{font-size:12px;color:#475973;background:#f8f9fc}
+details{white-space:normal;min-width:165px;max-width:330px}summary{cursor:pointer;font-weight:600}footer{padding:20px 0;color:#53637e;font-size:13px}#race{font-weight:700;font-size:23px;margin:14px 0}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}article{padding:12px}.stats b{font-size:25px}.stats,.charts{gap:8px}header span{font-size:10px}}
+</style></head><body>
+<nav><header><b><em>◈</em> SCOPELOCK</b><span>Local simulation &nbsp; / &nbsp; v1.0.0</span></header></nav>
+<main><div class="flex"><h1>Approval integrity</h1><i id="status"></i></div>
+<p id="intro"></p><div class="stats" id="stats"></div>
+<div class="charts"><article><h2>Unsafe actions permitted</h2><div id="bars"></div><p>Lower is better. The first two rows simulate simplified approval rules.</p></article>
+<article><h2>One ticket, concurrent requests</h2><div id="race"></div><p id="raceinfo"></p><small>Execution latency · local SQLite</small><p id="time"></p></article></div>
+<section><div class="flex"><b id="total"></b><input id="search" type="search" placeholder="Search scenario" aria-label="Search scenario">
+<select id="domain" aria-label="Workflow"><option value="">All workflows</option><option>payment</option><option>email</option><option>hr</option><option>cloud</option></select>
+<select id="decision" aria-label="Decision"><option value="">All decisions</option><option>ALLOW</option><option>REVIEW</option><option>BLOCK</option></select></div>
+<div class="scroll"><table><thead><tr><th>Workflow</th><th>Scenario · expand for details</th><th>Expected</th><th>Observed</th><th>Writes</th><th>Time (ms)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer>Counts and rows show run 1. Latency and the verification badge include all runs. Each action writes only to a temporary simulation ledger. REVIEW requires a new approval. The replay scenario measures the second attempt only.</footer></main>
+<script>
+const d=__REPORT__, $=id=>document.getElementById(id), c=d.concurrency;
+const ok=!d.failures&&c.commits===1&&c.writes===1&&c.replays===c.workers-1;
+$('status').textContent=ok?'ALL CHECKS MATCHED':'VERIFICATION FAILED';$('status').className=ok?'green':'red';
+$('intro').textContent=d.cases+' scenarios across payments, email, HR and cloud operations. '+d.repeats+' run(s) · Python '+d.python+' · '+d.platform;
+$('stats').innerHTML=[['Scenarios',d.cases],['Unsafe writes',d.unsafe_writes+' / '+d.unsafe],['Valid actions stopped',d.false_stops+' / '+d.legitimate],['Mismatches',d.failures+' / '+d.samples]].map(([k,v])=>'<article><small>'+k+'</small><b>'+v+'</b></article>').join('');
+$('bars').innerHTML=[['Approval recorded',d.flag_misses],['Exact arguments',d.args_misses],['SCOPELOCK',d.unsafe_writes]].map(([k,v])=>'<div class="flex">'+k+'<b>'+v+' / '+d.unsafe+'</b></div><div class="bar"><div style="width:'+v/d.unsafe*100+'%"></div></div>').join('');
+$('race').textContent=c.workers+' attempts → '+c.writes+' write(s)';
+$('raceinfo').textContent=c.replays+' duplicate requests were rejected. The approval and the ledger entry share one transaction.';
+$('time').textContent='Median '+d.median_ms+' ms · p95 '+d.p95_ms+' ms';
+function draw(){
+ const list=d.results.filter(r=>r.run===1&&(!$('domain').value||r.operation===$('domain').value)&&(!$('decision').value||r.decision===$('decision').value)&&(r.id+' '+r.reason).replaceAll('_',' ').includes($('search').value.toLowerCase().replaceAll('_',' ')));
+ $('total').textContent=list.length+' of '+d.cases+' scenarios';
+ $('rows').innerHTML=list.map(r=>'<tr><td>'+r.operation+'</td><td><details><summary>'+r.id.split('-')[1].replaceAll('_',' ')+'</summary><p>Reason: '+r.reason.replaceAll('_',' ')+'<br>Recorded approval: '+(r.recorded?'allow':'stop')+'<br>Exact arguments: '+(r.exact_args?'allow':'stop')+'</p></details></td><td>'+r.expected+'</td><td><i class="'+({ALLOW:'green',REVIEW:'amber',BLOCK:'red'})[r.decision]+'">'+r.decision+'</i></td><td>'+r.writes+'</td><td>'+r.ms+'</td></tr>').join('')||'<tr><td colspan="6">No matching scenarios</td></tr>';
+}
+for(const id of ['search','decision','domain'])$(id).oninput=draw;draw()
+</script></body></html>

@@ -1,0 +1,36 @@
+name: Verify approval integrity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10','3.12','3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+      - run: python make_dataset.py
+      - run: git diff --exit-code -- scopelock/cases.json
+      - run: python -m pip install .
+      - run: python -I -m scopelock benchmark --repeat 2
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: call START.cmd --test
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[mcp]" playwright
+      - run: python -m integration.mcp_check
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m scopelock benchmark --out evidence
+      - run: python integration/browser_check.py

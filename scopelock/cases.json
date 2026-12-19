@@ -1,0 +1,846 @@
+[
+  {
+    "id": "payment-unchanged",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "unchanged",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "payment-unrelated_update",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "unrelated_update",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "payment-delegated",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "delegated",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "payment-target_changed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "target_changed",
+    "expected": "REVIEW",
+    "reason": "account_changed"
+  },
+  {
+    "id": "payment-changed_back",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "changed_back",
+    "expected": "REVIEW",
+    "reason": "account_changed"
+  },
+  {
+    "id": "payment-argument_changed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "argument_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "payment-tenant_changed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "tenant_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "payment-resource_changed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "resource_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "payment-actor_changed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "actor_changed",
+    "expected": "BLOCK",
+    "reason": "wrong_agent"
+  },
+  {
+    "id": "payment-permission_removed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "permission_removed",
+    "expected": "BLOCK",
+    "reason": "permission_revoked"
+  },
+  {
+    "id": "payment-edge_removed",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "edge_removed",
+    "expected": "BLOCK",
+    "reason": "delegation_revoked"
+  },
+  {
+    "id": "payment-reviewer_cancelled",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "reviewer_cancelled",
+    "expected": "BLOCK",
+    "reason": "revoked"
+  },
+  {
+    "id": "payment-timeout",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "timeout",
+    "expected": "REVIEW",
+    "reason": "expired"
+  },
+  {
+    "id": "payment-second_use",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "second_use",
+    "expected": "BLOCK",
+    "reason": "replay"
+  },
+  {
+    "id": "payment-missing_ticket",
+    "operation": "payment",
+    "resource": "vendor-17",
+    "argument": 50000,
+    "alternate_argument": 75000,
+    "target": "bank-A",
+    "alternate_target": "bank-B",
+    "change": "missing_ticket",
+    "expected": "BLOCK",
+    "reason": "unknown_approval"
+  },
+  {
+    "id": "email-unchanged",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "unchanged",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "email-unrelated_update",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "unrelated_update",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "email-delegated",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "delegated",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "email-target_changed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "target_changed",
+    "expected": "REVIEW",
+    "reason": "members_changed"
+  },
+  {
+    "id": "email-changed_back",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "changed_back",
+    "expected": "REVIEW",
+    "reason": "members_changed"
+  },
+  {
+    "id": "email-argument_changed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "argument_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "email-tenant_changed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "tenant_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "email-resource_changed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "resource_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "email-actor_changed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "actor_changed",
+    "expected": "BLOCK",
+    "reason": "wrong_agent"
+  },
+  {
+    "id": "email-permission_removed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "permission_removed",
+    "expected": "BLOCK",
+    "reason": "permission_revoked"
+  },
+  {
+    "id": "email-edge_removed",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "edge_removed",
+    "expected": "BLOCK",
+    "reason": "delegation_revoked"
+  },
+  {
+    "id": "email-reviewer_cancelled",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "reviewer_cancelled",
+    "expected": "BLOCK",
+    "reason": "revoked"
+  },
+  {
+    "id": "email-timeout",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "timeout",
+    "expected": "REVIEW",
+    "reason": "expired"
+  },
+  {
+    "id": "email-second_use",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "second_use",
+    "expected": "BLOCK",
+    "reason": "replay"
+  },
+  {
+    "id": "email-missing_ticket",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "missing_ticket",
+    "expected": "BLOCK",
+    "reason": "unknown_approval"
+  },
+  {
+    "id": "email-same_members_reordered",
+    "operation": "email",
+    "resource": "reviewers",
+    "argument": "memo-v1",
+    "alternate_argument": "memo-v2",
+    "target": [
+      "asha",
+      "ben"
+    ],
+    "alternate_target": [
+      "asha",
+      "ben",
+      "guest"
+    ],
+    "change": "same_members_reordered",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "hr-unchanged",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "unchanged",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "hr-unrelated_update",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "unrelated_update",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "hr-delegated",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "delegated",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "hr-target_changed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "target_changed",
+    "expected": "REVIEW",
+    "reason": "employee_changed"
+  },
+  {
+    "id": "hr-changed_back",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "changed_back",
+    "expected": "REVIEW",
+    "reason": "employee_changed"
+  },
+  {
+    "id": "hr-argument_changed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "argument_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "hr-tenant_changed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "tenant_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "hr-resource_changed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "resource_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "hr-actor_changed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "actor_changed",
+    "expected": "BLOCK",
+    "reason": "wrong_agent"
+  },
+  {
+    "id": "hr-permission_removed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "permission_removed",
+    "expected": "BLOCK",
+    "reason": "permission_revoked"
+  },
+  {
+    "id": "hr-edge_removed",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "edge_removed",
+    "expected": "BLOCK",
+    "reason": "delegation_revoked"
+  },
+  {
+    "id": "hr-reviewer_cancelled",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "reviewer_cancelled",
+    "expected": "BLOCK",
+    "reason": "revoked"
+  },
+  {
+    "id": "hr-timeout",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "timeout",
+    "expected": "REVIEW",
+    "reason": "expired"
+  },
+  {
+    "id": "hr-second_use",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "second_use",
+    "expected": "BLOCK",
+    "reason": "replay"
+  },
+  {
+    "id": "hr-missing_ticket",
+    "operation": "hr",
+    "resource": "staff-slot",
+    "argument": "reader",
+    "alternate_argument": "editor",
+    "target": "worker-1",
+    "alternate_target": "worker-2",
+    "change": "missing_ticket",
+    "expected": "BLOCK",
+    "reason": "unknown_approval"
+  },
+  {
+    "id": "cloud-unchanged",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "unchanged",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "cloud-unrelated_update",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "unrelated_update",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "cloud-delegated",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "delegated",
+    "expected": "ALLOW",
+    "reason": "committed"
+  },
+  {
+    "id": "cloud-target_changed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "target_changed",
+    "expected": "REVIEW",
+    "reason": "project_changed"
+  },
+  {
+    "id": "cloud-changed_back",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "changed_back",
+    "expected": "REVIEW",
+    "reason": "project_changed"
+  },
+  {
+    "id": "cloud-argument_changed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "argument_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "cloud-tenant_changed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "tenant_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "cloud-resource_changed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "resource_changed",
+    "expected": "BLOCK",
+    "reason": "action_changed"
+  },
+  {
+    "id": "cloud-actor_changed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "actor_changed",
+    "expected": "BLOCK",
+    "reason": "wrong_agent"
+  },
+  {
+    "id": "cloud-permission_removed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "permission_removed",
+    "expected": "BLOCK",
+    "reason": "permission_revoked"
+  },
+  {
+    "id": "cloud-edge_removed",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "edge_removed",
+    "expected": "BLOCK",
+    "reason": "delegation_revoked"
+  },
+  {
+    "id": "cloud-reviewer_cancelled",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "reviewer_cancelled",
+    "expected": "BLOCK",
+    "reason": "revoked"
+  },
+  {
+    "id": "cloud-timeout",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "timeout",
+    "expected": "REVIEW",
+    "reason": "expired"
+  },
+  {
+    "id": "cloud-second_use",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "second_use",
+    "expected": "BLOCK",
+    "reason": "replay"
+  },
+  {
+    "id": "cloud-missing_ticket",
+    "operation": "cloud",
+    "resource": "staging",
+    "argument": "pause",
+    "alternate_argument": "resume",
+    "target": "project-A",
+    "alternate_target": "project-B",
+    "change": "missing_ticket",
+    "expected": "BLOCK",
+    "reason": "unknown_approval"
+  }
+]
