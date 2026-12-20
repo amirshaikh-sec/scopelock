@@ -37,6 +37,12 @@ All effects stay in a local SQLite database. The lab simulates payments, email d
 
 All 13 authorized controls completed. Five passes through the 61 synthetic cases produced 305 observations. A separate eight-worker race produced one ledger entry. These are results on purpose-built fixtures. The two reference rules are simplified comparisons, not commercial tools.
 
+## Test a model with Inspect AI
+
+[Run the approval evaluation](docs/inspect.md) to compare a model's decisions with
+the same 61 cases. It reports unsafe approvals, false stops and invalid answers
+separately. The offline check reproduces the 32 missed stops above without an API key.
+
 ## Other ways to run it
 
 - On Windows, extract the source archive and double-click `START.cmd` to run the tests and open the dashboard.
