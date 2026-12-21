@@ -39,6 +39,8 @@ All 13 authorized controls completed. Five passes through the 61 synthetic cases
 
 ## Test a model with Inspect AI
 
+Inspect AI lists ScopeLock under [Tooling](https://github.com/UKGovernmentBEIS/inspect_ai/blob/main/docs/extensions/extensions.yml#L439-L443) ([PR #7498](https://github.com/UKGovernmentBEIS/inspect_ai/pull/7498)). The evaluation code and cases live in this repository.
+
 [Run the approval evaluation](docs/inspect.md) to compare a model's decisions with
 the same 61 cases. It reports unsafe approvals, false stops and invalid answers
 separately. The offline check reproduces the 32 missed stops above without an API key.
