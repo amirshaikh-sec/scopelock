@@ -107,7 +107,7 @@ Only a trusted host may set permissions, resolve targets, authenticate identitie
 
 Install the optional SDK in an isolated environment with python -m pip install "mcp==1.29.0". From the extracted root run python -m integration.mcp_check for an automated local stdio test. The test uses a temporary database.
 
-For manual testing, work in a private local directory.
+For manual testing, work in a private local directory. New POSIX databases request mode 0600. Check existing files and Windows access permissions yourself. The history command reads an existing event log without initializing a database.
 
     python -m scopelock issue payment --db demo.db
     python -m scopelock change payment --db demo.db

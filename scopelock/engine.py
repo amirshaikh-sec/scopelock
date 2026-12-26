@@ -1,11 +1,13 @@
 """Trusted host API. The sole effect backend is a local simulation ledger."""
 import json
+import os
 import re
 import secrets
 import sqlite3
 import time
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from dataclasses import dataclass
+from pathlib import Path
 
 FIELDS = {"payment": "account", "email": "members", "hr": "employee", "cloud": "project"}
 SCHEMA = """
@@ -73,12 +75,31 @@ def chain(path):
     return names
 
 
+def _database_uri(path, mode):
+    # Treat the supplied path as a literal filename, including spaces and URI punctuation.
+    return Path(os.fsdecode(path)).absolute().as_uri() + "?mode=" + mode
+
+
+def read_history(path):
+    """Inspect an existing lab database without initializing it or taking a writer lock."""
+    with closing(sqlite3.connect(_database_uri(path, "ro"), uri=True, timeout=15)) as db:
+        return db.execute("SELECT seq,at,id,decision,reason,actor FROM events ORDER BY seq").fetchall()
+
+
 class Gate:
     """Open one connection per transaction. Use a private, file-backed database."""
 
     def __init__(self, path, clock=time.time):
-        validate(str(path) not in ("", ":memory:"))
-        self.path, self.clock = path, clock
+        path = os.fsdecode(path)
+        validate(path not in ("", ":memory:"))
+        self.path, self.clock = Path(path).absolute(), clock
+        # Set POSIX permissions at creation. Leave existing files and the process umask alone.
+        try:
+            self.path.touch(mode=0o600, exist_ok=False)
+        except FileExistsError:
+            pass
+        # Do not recreate a missing ledger on a later connection.
+        self._uri = _database_uri(self.path, "rw")
         with self.transaction() as db:
             for statement in SCHEMA.split(";"):
                 if statement.strip():
@@ -86,7 +107,7 @@ class Gate:
 
     @contextmanager
     def transaction(self):
-        db = sqlite3.connect(self.path, timeout=15, isolation_level=None)
+        db = sqlite3.connect(self._uri, uri=True, timeout=15, isolation_level=None)
         try:
             db.execute("BEGIN IMMEDIATE")
             yield db
@@ -212,8 +233,7 @@ class Gate:
             return finish("ALLOW", "committed", "spent")
 
     def history(self):
-        with self.transaction() as db:
-            return db.execute("SELECT seq,at,id,decision,reason,actor FROM events ORDER BY seq").fetchall()
+        return read_history(self.path)
 
     def count(self):
         with self.transaction() as db:

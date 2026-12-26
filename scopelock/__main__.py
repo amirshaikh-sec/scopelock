@@ -6,6 +6,7 @@ import tempfile
 import webbrowser
 from pathlib import Path
 from . import __version__, Action, Gate
+from .engine import read_history
 from .bench import benchmark, dataset, passed, prepare, trial, write
 
 ACTOR = ["planner"]
@@ -96,13 +97,14 @@ def main():
         return interactive(args.domain)
     if args.mode!="issue" and not args.db.is_file():
         raise ValueError("Missing lab database. Run issue first.")
+    if args.mode=="history":
+        for seq, at, token, status, reason, actor in read_history(args.db):
+            print(seq, at, token[:6]+"...",status,reason,actor)
+        return 0
     gate = Gate(args.db)
     if args.mode=="serve":
         from .server import build
         build(gate).run(transport="stdio")
-    elif args.mode=="history":
-        for seq, at, token, status, reason, actor in gate.history():
-            print(seq, at, token[:6]+"...",status,reason,actor)
     elif args.mode=="revoke":
         gate.revoke(args.ticket,"reviewer")
         print("Revoked")
